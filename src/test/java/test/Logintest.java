@@ -1,3 +1,4 @@
+
 package test;
 
 import Pages.Loginpage;
@@ -10,116 +11,209 @@ public class Logintest {
 
         WebDriver driver = new ChromeDriver();
 
+        int passed = 0;
+        int failed = 0;
+
         try {
             driver.manage().window().maximize();
 
-            Loginpage l1 = new Loginpage(driver);
+            Loginpage lp = new Loginpage(driver);
 
-            // TC01: Both credentials correct
-            driver.get("https://www.saucedemo.com/");
+            String invalidError =
+                    "Epic sadface: Username and password do not match any user in this service";
 
-            l1.username("standard_user");
-            l1.password("secret_sauce");
-            l1.login2();
+            String usernameError =
+                    "Epic sadface: Username is required";
 
-            Thread.sleep(2000);
+            String passwordError =
+                    "Epic sadface: Password is required";
 
-            if (l1.getCurrentURL().contains("inventory.html")) {
-                System.out.println("TC01 PASS: Both credentials correct");
+            // TC01: Correct username + correct password
+            if (runTest(driver, lp, "TC01",
+                    "standard_user", "secret_sauce",
+                    true, "")) {
+                passed++;
             } else {
-                System.out.println("TC01 FAIL: Login unsuccessful");
+                failed++;
             }
 
-            // TC02: Both credentials incorrect
-            driver.get("https://www.saucedemo.com/");
-
-            l1.username("wrong_user");
-            l1.password("wrong_password");
-            l1.login2();
-
-            Thread.sleep(1000);
-
-            if (l1.getErrorMessage().contains("Username and password do not match")) {
-                System.out.println("TC02 PASS: Both credentials incorrect");
+            // TC02: Wrong username + correct password
+            if (runTest(driver, lp, "TC02",
+                    "wrong_user", "secret_sauce",
+                    false, invalidError)) {
+                passed++;
             } else {
-                System.out.println("TC02 FAIL");
+                failed++;
             }
 
-            // TC03: Both fields empty
-            driver.get("https://www.saucedemo.com/");
-
-            l1.login2();
-
-            Thread.sleep(1000);
-
-            if (l1.getErrorMessage().contains("Username is required")) {
-                System.out.println("TC03 PASS: Both fields empty");
+            // TC03: Correct username + wrong password
+            if (runTest(driver, lp, "TC03",
+                    "standard_user", "wrong_password",
+                    false, invalidError)) {
+                passed++;
             } else {
-                System.out.println("TC03 FAIL");
+                failed++;
             }
 
-            // TC04: Correct username, empty password
-            driver.get("https://www.saucedemo.com/");
-
-            l1.username("standard_user");
-            l1.login2();
-
-            Thread.sleep(1000);
-
-            if (l1.getErrorMessage().contains("Password is required")) {
-                System.out.println("TC04 PASS: Password empty");
+            // TC04: Wrong username + wrong password
+            if (runTest(driver, lp, "TC04",
+                    "wrong_user", "wrong_password",
+                    false, invalidError)) {
+                passed++;
             } else {
-                System.out.println("TC04 FAIL");
+                failed++;
             }
 
-            // TC05: Empty username, correct password
-            driver.get("https://www.saucedemo.com/");
-
-            l1.password("secret_sauce");
-            l1.login2();
-
-            Thread.sleep(1000);
-
-            if (l1.getErrorMessage().contains("Username is required")) {
-                System.out.println("TC05 PASS: Username empty");
+            // TC05: Empty username + correct password
+            if (runTest(driver, lp, "TC05",
+                    "", "secret_sauce",
+                    false, usernameError)) {
+                passed++;
             } else {
-                System.out.println("TC05 FAIL");
+                failed++;
             }
 
-            // TC06: Incorrect username, correct password
-            driver.get("https://www.saucedemo.com/");
-
-            l1.username("wrong_user");
-            l1.password("secret_sauce");
-            l1.login2();
-
-            Thread.sleep(1000);
-
-            if (l1.getErrorMessage().contains("Username and password do not match")) {
-                System.out.println("TC06 PASS: Incorrect username");
+            // TC06: Correct username + empty password
+            if (runTest(driver, lp, "TC06",
+                    "standard_user", "",
+                    false, passwordError)) {
+                passed++;
             } else {
-                System.out.println("TC06 FAIL");
+                failed++;
             }
 
-            // TC07: Correct username, incorrect password
-            driver.get("https://www.saucedemo.com/");
-
-            l1.username("standard_user");
-            l1.password("wrong_password");
-            l1.login2();
-
-            Thread.sleep(1000);
-
-            if (l1.getErrorMessage().contains("Username and password do not match")) {
-                System.out.println("TC07 PASS: Incorrect password");
+            // TC07: Both fields empty
+            if (runTest(driver, lp, "TC07",
+                    "", "",
+                    false, usernameError)) {
+                passed++;
             } else {
-                System.out.println("TC07 FAIL");
+                failed++;
             }
+
+            // TC08: Duplicate wrong credentials
+            if (runTest(driver, lp, "TC08",
+                    "wrong_user", "wrong_password",
+                    false, invalidError)) {
+                passed++;
+            } else {
+                failed++;
+            }
+
+            // TC09: Uppercase username
+            if (runTest(driver, lp, "TC09",
+                    "STANDARD_USER", "secret_sauce",
+                    false, invalidError)) {
+                passed++;
+            } else {
+                failed++;
+            }
+
+            // TC10: Uppercase password
+            if (runTest(driver, lp, "TC10",
+                    "standard_user", "SECRET_SAUCE",
+                    false, invalidError)) {
+                passed++;
+            } else {
+                failed++;
+            }
+
+            // TC11: Username with spaces
+            if (runTest(driver, lp, "TC11",
+                    " standard_user ", "secret_sauce",
+                    false, invalidError)) {
+                passed++;
+            } else {
+                failed++;
+            }
+
+            // TC12: Password with spaces
+            if (runTest(driver, lp, "TC12",
+                    "standard_user", " secret_sauce ",
+                    false, invalidError)) {
+                passed++;
+            } else {
+                failed++;
+            }
+
+            // TC13: Special characters
+            if (runTest(driver, lp, "TC13",
+                    "!@#$%^", "!@#$%^",
+                    false, invalidError)) {
+                passed++;
+            } else {
+                failed++;
+            }
+
+            // Final summary
+            System.out.println("\n========== TEST SUMMARY ==========");
+            System.out.println("Total Test Cases: 13");
+            System.out.println("Passed: " + passed);
+            System.out.println("Failed: " + failed);
+            System.out.println("==================================");
 
             Thread.sleep(5000);
 
         } finally {
             driver.quit();
+        }
+    }
+
+    // Reusable test method
+    public static boolean runTest(
+            WebDriver driver,
+            Loginpage lp,
+            String testCase,
+            String username,
+            String password,
+            boolean expectedSuccess,
+            String expectedError) {
+
+        try {
+            // Open login page for every test
+            driver.get("https://www.saucedemo.com/");
+
+            // Enter username if not empty
+            if (!username.isEmpty()) {
+                lp.username(username);
+            }
+
+            // Enter password if not empty
+            if (!password.isEmpty()) {
+                lp.password(password);
+            }
+
+            // Click login
+            lp.login2();
+
+            // Validate successful login
+            if (expectedSuccess) {
+
+                if (lp.getCurrentURL().contains("inventory.html")) {
+                    System.out.println(testCase + " PASS: Login successful");
+                    return true;
+                } else {
+                    System.out.println(testCase + " FAIL: Login unsuccessful");
+                    return false;
+                }
+            }
+
+            // Validate error message
+            String actualError = lp.getErrorMessage();
+
+            if (actualError.equals(expectedError)) {
+                System.out.println(testCase + " PASS: Error message correct");
+                return true;
+            } else {
+                System.out.println(testCase + " FAIL: Error message incorrect");
+                System.out.println("Expected: " + expectedError);
+                System.out.println("Actual: " + actualError);
+                return false;
+            }
+
+        } catch (Exception e) {
+            System.out.println(testCase + " FAIL: " + e.getMessage());
+            return false;
         }
     }
 }
