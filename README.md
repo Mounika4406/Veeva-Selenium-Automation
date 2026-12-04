@@ -1,44 +1,115 @@
-# Veeva Selenium Automation Practice
+Veeva Selenium Automation
 
-Hi! Welcome to my Java and Selenium Automation practice repository.
+About This Repository
 
-I'm currently learning Java and Selenium as part of my Veeva training. I've created this repository to maintain my daily practice programs and keep track of what I'm learning.
+This repository contains my daily hands-on practice and learning as part of my Associate Automation Engineer training journey.
 
-## Repository Structure
+The primary focus is on building Java programming fundamentals and learning Selenium WebDriver with Java for web application automation testing.
 
-```text
-Veeva-Selenium-Automation/
-│
-├── README.md
-│
-└── selenium/
-    ├── Day1.java
-    └── pom.xml
-```
+Technologies Used
 
-## Day 1 – Getting Started
+Java
 
-Today, I started setting up my Java and Selenium practice environment.
+Selenium WebDriver
 
-**What I worked on:**
-- Created my first Java practice program.
-- Learned how to organise Java files in a project.
-- Created a Maven `pom.xml` file.
-- Added the Selenium Java dependency.
-- Started understanding how Maven manages project dependencies.
+Maven
 
-## Tools I'm Using
+TestNG
 
-- Java
-- Selenium WebDriver
-- Maven
-- IntelliJ IDEA
-- Git and GitHub
+WebDriverManager
 
-## My Learning Goal
+IntelliJ IDEA
 
-My goal is to improve my Java programming skills, understand automation testing concepts, and gain hands-on experience with Selenium WebDriver.
+Git & GitHub
 
-I'll keep updating this repository with my daily practice programs as I continue learning.
+Topics Covered So Far
 
-Thanks for visiting my repository!
+1. Core Java
+
+Java Basics
+
+Classes and Objects
+
+Constructors
+
+this Keyword
+
+Static Variables
+
+Encapsulation
+
+Inheritance
+
+Method Overloading
+
+Method Overriding
+
+2. Selenium WebDriver
+
+Selenium WebDriver Setup
+
+Launching Chrome Browser
+
+WebDriver and WebElement
+
+Locators:
+
+ID
+
+Name
+
+Class Name
+
+Tag Name
+
+CSS Selector
+
+XPath
+
+WebElement Interactions
+
+Login Page Automation
+
+Handling Invalid Login Credentials
+
+Implicit Wait
+
+Explicit Wait
+
+Fluent Wait
+
+Handling Frames
+
+Tools and Environment
+
+Java JDK 22
+
+IntelliJ IDEA
+
+Maven
+
+Selenium WebDriver 4
+
+TestNG
+
+Git and GitHub
+
+Learning Approach
+
+Practising Java concepts through simple programs.
+
+Implementing Selenium concepts with hands-on examples.
+
+Automating login functionality.
+
+Writing positive and negative test cases.
+
+Understanding assertions, waits and browser interactions.
+
+Maintaining daily code updates using Git and GitHub.
+
+Handling JavaScript Alerts
+
+Handling Screenshots
+
+ChromeOptions and Guest Mode
