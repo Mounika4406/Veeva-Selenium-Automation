@@ -1,115 +1,132 @@
-Veeva Selenium Automation
+# 🚀 Veeva Selenium Automation
 
-About This Repository
+<p align="center">
+  <b>Java | Selenium WebDriver | TestNG | Automation Testing</b>
+</p>
 
-This repository contains my daily hands-on practice and learning as part of my Associate Automation Engineer training journey.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white"/>
+  <img src="https://img.shields.io/badge/TestNG-FF6C37?style=for-the-badge&logo=testng&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Git-GitHub-181717?style=for-the-badge&logo=github"/>
+</p>
 
-The primary focus is on building Java programming fundamentals and learning Selenium WebDriver with Java for web application automation testing.
+## 👩‍💻 About This Repository
 
-Technologies Used
+Welcome to my **Veeva Selenium Automation** repository!
 
-Java
+This repository documents my learning journey as an **Associate Automation Engineer trainee**. It includes my daily Java programming practice, Selenium WebDriver implementations, and hands-on automation testing exercises.
 
-Selenium WebDriver
+My focus is on strengthening programming fundamentals and developing practical automation testing skills through consistent practice.
 
-Maven
+## 🛠️ Tech Stack
 
-TestNG
+| Technology | Purpose |
+|---|---|
+| Java | Programming Language |
+| Selenium WebDriver | Browser Automation |
+| TestNG | Test Execution and Assertions |
+| Maven | Project and Dependency Management |
+| WebDriverManager | Browser Driver Management |
+| IntelliJ IDEA | Development Environment |
+| Git & GitHub | Version Control |
 
-WebDriverManager
+## 📚 Learning Progress
 
-IntelliJ IDEA
+### ☕ 01. Core Java
 
-Git & GitHub
+- [x] Java Basics
+- [x] Classes and Objects
+- [x] Constructors
+- [x] `this` Keyword
+- [x] Static Variables
+- [x] Encapsulation
+- [x] Inheritance
+- [x] Method Overloading
+- [x] Method Overriding
 
-Topics Covered So Far
+### 🌐 02. Selenium WebDriver
 
-1. Core Java
+- [x] Selenium WebDriver Setup
+- [x] Launching Chrome Browser
+- [x] WebDriver and WebElement
+- [x] Locators
+  - ID
+  - Name
+  - Class Name
+  - Tag Name
+  - CSS Selector
+  - XPath
+- [x] WebElement Interactions
+- [x] Login Page Automation
+- [x] Implicit Wait
+- [x] Explicit Wait
+- [x] Fluent Wait
+- [x] Handling Frames
+- [x] Handling JavaScript Alerts
+- [x] Taking Screenshots
+- [x] ChromeOptions and Guest Mode
 
-Java Basics
+### 🧪 03. TestNG & Test Automation
 
-Classes and Objects
+- [x] TestNG Setup
+- [x] TestNG Annotations
+- [x] Writing Test Methods
+- [x] Assertions
+- [x] Expected vs Actual Result Validation
+- [x] Positive Test Scenarios
+- [x] Negative Test Scenarios
+- [x] Login Functionality Testing
+- [x] Empty Field Validation
+- [x] Invalid Credentials Validation
+- [x] Success and Error Message Validation
+- [x] Multiple Test Cases
 
-Constructors
+## 📂 Repository Structure
 
-this Keyword
+```text
+Veeva-Selenium-Automation/
+│
+├── Selenium/
+│   ├── LoginPage.java
+│   └── LoginTest.java
+│
+├── CoreJava/
+│   ├── Encapsulation/
+│   ├── Inheritance/
+│   └── OOPS/
+│
+├── pom.xml
+├── .gitignore
+└── README.md
+```
 
-Static Variables
+*The folder structure will evolve as I continue practising and adding implementations.*
 
-Encapsulation
+## 🎯 Learning Goals
 
-Inheritance
+- Build strong Java programming fundamentals.
+- Develop hands-on experience with Selenium WebDriver.
+- Understand automated test case design and execution.
+- Improve validation and debugging skills.
+- Maintain consistent coding practice using Git and GitHub.
 
-Method Overloading
+## 📈 My Learning Journey
 
-Method Overriding
+**Learn → Practice → Implement → Test → Improve**
 
-2. Selenium WebDriver
+I believe consistency and hands-on practice are the keys to becoming a good Automation Engineer.
 
-Selenium WebDriver Setup
+## 👩‍💻 Connect With Me
 
-Launching Chrome Browser
+**Mounika Bandharu**
 
-WebDriver and WebElement
+- GitHub: [@Mounika4406](https://github.com/Mounika4406)
+- Portfolio: [My Portfolio](https://mounika4406.github.io/My-Portfolio/)
 
-Locators:
+---
 
-ID
-
-Name
-
-Class Name
-
-Tag Name
-
-CSS Selector
-
-XPath
-
-WebElement Interactions
-
-Login Page Automation
-
-Handling Invalid Login Credentials
-
-Implicit Wait
-
-Explicit Wait
-
-Fluent Wait
-
-Handling Frames
-
-Tools and Environment
-
-Java JDK 22
-
-IntelliJ IDEA
-
-Maven
-
-Selenium WebDriver 4
-
-TestNG
-
-Git and GitHub
-
-Learning Approach
-
-Practising Java concepts through simple programs.
-
-Implementing Selenium concepts with hands-on examples.
-
-Automating login functionality.
-
-Writing positive and negative test cases.
-
-Understanding assertions, waits and browser interactions.
-
-Maintaining daily code updates using Git and GitHub.
-
-Handling JavaScript Alerts
-
-Handling Screenshots
-
-ChromeOptions and Guest Mode
+<p align="center">
+  ⭐ <b>Learning Every Day | Building Every Day | Growing Every Day</b> ⭐
+</p>
