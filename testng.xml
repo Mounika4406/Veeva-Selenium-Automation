@@ -7,12 +7,21 @@
     <test name="Test" thread-count="5">
 
         <classes>
+
             <class name="newone.New">
                 <methods>
                     <include name="mani"/>
                     <include name="arun"/>
                 </methods>
             </class>
+
+            <class name="srinu.Srinivas">
+                <methods>
+                    <include name="raju"/>
+                    <include name="veerara"/>
+                </methods>
+            </class>
+
         </classes>
 
     </test>
