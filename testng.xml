@@ -1,27 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Suite">
+<suite name="MySuite">
 
-    <test name="Test" thread-count="5">
+    <test name="MetaGroupTest">
+
+        <groups>
+            <!-- Define the meta group -->
+            <define name="quick">
+                <include name="smoke"/>
+                <include name="sanity"/>
+            </define>
+
+            <!-- Run the meta group -->
+            <run>
+                <include name="quick"/>
+            </run>
+        </groups>
 
         <classes>
-
-            <class name="newone.New">
-                <methods>
-                    <include name="mani"/>
-                    <include name="arun"/>
-                </methods>
-            </class>
-
-            <class name="srinu.Srinivas">
-                <methods>
-                    <include name="raju"/>
-                    <include name="veerara"/>
-                </methods>
-            </class>
-
+            <class name="Grouping.Groups"/>
         </classes>
 
     </test>
